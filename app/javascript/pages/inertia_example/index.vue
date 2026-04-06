@@ -1,154 +1,107 @@
 <template>
-  <Head title="Ruby on Rails + Inertia + Vue" />
+  <Head title="RailsFastTrack" />
 
-  <div class="root">
-    <nav class="subNav">
-      <a href="https://rubyonrails.org" target="_blank">
-        <img class="logo rails" :src="railsSvg" alt="Ruby on Rails Logo" />
-      </a>
-      <a href="https://inertia-rails.dev" target="_blank">
-        <img class="logo inertia" :src="inertiaSvg" alt="Inertia logo" />
-      </a>
-      <a href="https://vuejs.org" target="_blank">
-        <img class="logo vue" :src="vueSvg" alt="Vue logo"/>
-      </a>
-    </nav>
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.18),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.18),transparent_34%),linear-gradient(180deg,rgb(248,250,252)_0%,rgb(241,245,249)_100%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.18),transparent_34%),linear-gradient(180deg,rgb(2,6,23)_0%,rgb(15,23,42)_100%)]" />
 
-    <div class="footer">
-      <div class="card">
-        <p>
-          Edit <code>app/javascript/pages/inertia_example/index.vue</code> and save to test <abbr title="Hot Module Replacement">HMR</abbr>.
-        </p>
+    <div class="relative mx-auto flex min-h-[calc(100vh-73px)] max-w-6xl items-center px-4 py-16 sm:px-6 lg:px-8">
+      <div class="w-full">
+        <p class="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-amber-700 dark:text-amber-300">
+        Opinionated Rails Starter Kit
+      </p>
+
+        <h1 class="max-w-[14ch] text-5xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-6xl lg:text-7xl dark:text-white">
+        RailsFastTrack gives you a practical Rails foundation without the usual setup drag.
+      </h1>
+
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-300">
+        This repo is an opinionated Rails starter kit that comes equipped with Inertia.js, Vue,
+        Postgres, GoodJob, Minitest, shadcn-vue, and Vite.
+      </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span
+            v-for="item in stack"
+            :key="item"
+            class="rounded-full border border-border/80 bg-background/85 px-4 py-2 text-sm font-semibold text-foreground shadow-sm backdrop-blur"
+          >
+            {{ item }}
+          </span>
+        </div>
+
+        <div class="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)]">
+          <article class="rounded-3xl border border-border/80 bg-card/85 p-6 text-card-foreground shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur dark:shadow-[0_18px_50px_rgba(2,6,23,0.45)]">
+            <h2 class="text-lg font-semibold">
+            What’s included
+          </h2>
+            <p class="mt-3 leading-7 text-muted-foreground">
+            The starter is built for shipping quickly with a Rails backend and a modern Vue
+            frontend already wired together, plus background jobs, database defaults, component
+            primitives, and frontend tooling in place.
+          </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <Button as-child>
+                <a href="https://github.com/jonbirke0927" target="_blank" rel="noreferrer">
+                  View creator on GitHub
+                </a>
+              </Button>
+              <Button as-child variant="outline">
+                <a href="https://x.com/itsanotherjon" target="_blank" rel="noreferrer">
+                  Follow @itsanotherjon
+                </a>
+              </Button>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-border/80 bg-card/85 p-6 text-card-foreground shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur dark:shadow-[0_18px_50px_rgba(2,6,23,0.45)]">
+            <h2 class="text-lg font-semibold">
+            Creator
+          </h2>
+            <p class="mt-3 leading-7 text-muted-foreground">
+            Created by
+              <a
+                href="https://x.com/itsanotherjon"
+                target="_blank"
+                rel="noreferrer"
+                class="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-amber-700 dark:hover:text-amber-300"
+              >
+              @itsanotherjon
+            </a>.
+            You can also find the creator on
+              <a
+                href="https://github.com/jonbirke0927"
+                target="_blank"
+                rel="noreferrer"
+                class="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-blue-700 dark:hover:text-blue-300"
+              >
+              GitHub at jonbirke0927
+            </a>.
+          </p>
+            <div class="mt-6 rounded-2xl border border-border/80 bg-secondary/70 p-4">
+              <p class="text-sm leading-6 text-secondary-foreground/85">
+                This starter is meant to be a strong default: modern frontend ergonomics, a Rails-first backend,
+                and a setup that is already ready for product work instead of another round of boilerplate.
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
-
-      <ul>
-        <li>
-          <ul>
-            <li><strong>Rails version:</strong> {{ rails_version }}</li>
-            <li><strong>Rack version:</strong> {{ rack_version }}</li>
-          </ul>
-        </li>
-        <li><strong>Ruby version:</strong> {{ ruby_version }}</li>
-        <li>
-          <ul>
-            <li><strong>Inertia Rails version:</strong> {{ inertia_rails_version }}</li>
-            <li><strong>Vue version:</strong> {{ vue_version }}</li>
-          </ul>
-        </li>
-        </ul>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
 import { Head } from '@inertiajs/vue3'
-import { version as vue_version } from 'vue';
+import { Button } from '@/components/ui/button'
 
-import railsSvg from '/assets/rails.svg'
-import inertiaSvg from '/assets/inertia.svg'
-import vueSvg from '/assets/vue.svg'
-
-defineProps({
-  rails_version: String,
-  rack_version: String,
-  ruby_version: String,
-  inertia_rails_version: String,
-})
+const stack = [
+  'Rails',
+  'Inertia.js',
+  'Vue',
+  'Postgres',
+  'GoodJob',
+  'Minitest',
+  'shadcn-vue',
+  'Vite',
+]
 </script>
-
-<style global>
-  body {
-    margin: 0;
-    padding: 0;
-  }
-</style>
-
-<style scoped>
-.root {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-  background-color: #F0E7E9;
-  background-image: url(data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxNDQwIDEwMjQiIHdpZHRoPSIxNDQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0xNDQwIDUxMC4wMDA2NDh2LTUxMC4wMDA2NDhoLTE0NDB2Mzg0LjAwMDY0OGM0MTcuMzExOTM5IDEzMS4xNDIxNzkgODkxIDE3MS41MTMgMTQ0MCAxMjZ6IiBmaWxsPSIjZmZmIi8+PC9zdmc+);
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  color: #261B23;
-  display: flex;
-  flex-direction: column;
-  font-family: Sans-Serif;
-  font-size: calc(0.9em + 0.5vw);
-  font-style: normal;
-  font-weight: 400;
-  justify-content: center;
-  line-height: 1.25;
-  min-height: 100vh;
-  text-align: center;
-}
-
-@media (prefers-color-scheme: dark) {
-  .root {
-    background-color: #1a1a1a;
-    background-image: url(data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxNDQwIDEwMjQiIHdpZHRoPSIxNDQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0xNDQwIDUxMC4wMDA2NDh2LTUxMC4wMDA2NDhoLTE0NDB2Mzg0LjAwMDY0OGM0MTcuMzExOTM5IDEzMS4xNDIxNzkgODkxIDE3MS41MTMgMTQ0MCAxMjZ6IiBmaWxsPSIjMzMzIi8+PC9zdmc+);
-    color: #e0e0e0;
-  }
-}
-
-.logo {
-  display: inline-block;
-  height: 9.8vw;
-  min-height: 130px;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-  filter: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
-}
-.logo.inertia:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-.logo.rails:hover {
-  filter: drop-shadow(0 0 2em rgb(211 0 1 / 0.6));
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: drop-shadow(0 20px 13px rgb(255 255 255 / 0.03)) drop-shadow(0 8px 5px rgb(255 255 255 / 0.08));
-  }
-}
-
-.card {
-  padding: 2em;
-  font-size: 0.7em;
-  color: #948e90;
-}
-
-.footer {
-  bottom: 0;
-  left: 0;
-  margin: 0 2rem 2rem 2rem;
-  position: absolute;
-  right: 0;
-}
-
-.footer ul {
-  list-style: none;
-}
-
-.footer ul li {
-  display: inline;
-}
-
-.footer ul ul li:after {
-  content: " | ";
-  font-weight: 300;
-  color: #948e90;
-}
-
-.footer ul ul li:last-child:after {
-  content: "";
-}
-</style>

@@ -1,7 +1,23 @@
 import { createInertiaApp } from '@inertiajs/vue3'
+import Layout from '@/layouts/Layout.vue'
+
+const pages = import.meta.glob('../pages/**/*.vue')
 
 createInertiaApp({
-  pages: "../pages",
+  resolve: async (name) => {
+    const importPage = pages[`../pages/${name}.vue`]
+
+    if (!importPage) {
+      throw new Error(`Unknown Inertia page: ${name}`)
+    }
+
+    const page = await importPage()
+    const component = page.default
+
+    component.layout ??= Layout
+
+    return component
+  },
 
   defaults: {
     form: {
@@ -26,4 +42,3 @@ createInertiaApp({
     )
   }
 })
-
