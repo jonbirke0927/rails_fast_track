@@ -8,5 +8,4 @@
 
 <script setup>
 import { Link } from '@inertiajs/vue3'
-import logoImage from '@/assets/logo.svg'
 </script>

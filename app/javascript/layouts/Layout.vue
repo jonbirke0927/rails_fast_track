@@ -32,7 +32,7 @@
         <div class="flex items-center gap-2">
           <ModeToggle />
           <Button v-if="isSignedIn" as-child size="sm">
-            <Link href="/connections">
+            <Link href="/my_profile">
               My Profile
             </Link>
           </Button>
@@ -85,7 +85,7 @@ import { Button } from '@/components/ui/button'
 import ModeToggle from '@/components/ModeToggle.vue'
 
 const page = usePage()
-const isSignedIn = computed(() => Boolean(page.props.current_user?.id))
+const isSignedIn = computed(() => Boolean(page.props.current_user?.email))
 
 const showNoticeFlash = ref(false)
 const showAlertFlash = ref(false)

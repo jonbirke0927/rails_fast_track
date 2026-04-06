@@ -93,7 +93,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   private
 
   def validate_cloudflare_turnstile_token
-    return @valid_turnstile_token = true if Rails.env.test?
+    return @valid_turnstile_token = true if Rails.env.test? || Rails.env.development?
 
     cloudflare_turnstile_token = params.dig(:user, :turnstile_token)
     @valid_turnstile_token = cloudflare_turnstile_token.present? && Cloudflare::Client.new.valid_turnstile_token?(cloudflare_turnstile_token)

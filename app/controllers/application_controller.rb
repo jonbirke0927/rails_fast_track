@@ -5,7 +5,8 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  inertia_share flash: -> { inertia_flash }
+  inertia_share flash: -> { inertia_flash },
+    current_user: -> { current_user&.private_metadata_json }
 
   def inertia_flash
     flash.to_hash.each_with_object({}) do |(key, value), memo|
