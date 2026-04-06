@@ -61,3 +61,5 @@ gem "inertia_rails", "~> 3.19"
 gem "vite_rails", "~> 3.10"
 
 gem "devise", "~> 5.0"
+
+gem "good_job", "~> 4.14"

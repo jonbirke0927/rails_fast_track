@@ -37,3 +37,22 @@ plugin :tmp_restart
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+
+if ENV.fetch("WEB_CONCURRENCY", 0).to_i > 0
+  before_fork do
+    GoodJob.shutdown
+  end
+
+  before_worker_boot do
+    GoodJob.restart
+  end
+
+  before_worker_shutdown do
+    GoodJob.shutdown
+  end
+end
+
+MAIN_PID = Process.pid
+at_exit do
+  GoodJob.shutdown if Process.pid == MAIN_PID
+end
