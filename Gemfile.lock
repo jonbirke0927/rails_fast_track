@@ -231,6 +231,8 @@ GEM
     parser (3.3.11.1)
       ast (~> 2.4.1)
       racc
+    pay (11.6.0)
+      rails (>= 7.0.0)
     pg (1.6.3)
     pg (1.6.3-aarch64-linux)
     pg (1.6.3-aarch64-linux-musl)
@@ -355,6 +357,9 @@ GEM
       net-ssh (>= 2.8.0)
       ostruct
     stringio (3.2.0)
+    stripe (19.0.0)
+      bigdecimal
+      logger
     thor (1.5.0)
     thruster (0.1.20)
     thruster (0.1.20-aarch64-linux)
@@ -418,12 +423,14 @@ DEPENDENCIES
   importmap-rails
   inertia_rails (~> 3.19)
   kamal
+  pay (~> 11.5)
   pg (~> 1.1)
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.2)
   rubocop-rails-omakase
   selenium-webdriver
+  stripe (~> 19.0)
   thruster
   tzinfo-data
   vite_rails (~> 3.10)

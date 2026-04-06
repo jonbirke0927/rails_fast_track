@@ -99,6 +99,8 @@ const stack = [
   'Inertia.js',
   'Vue',
   'Postgres',
+  'Pay',
+  'Devise',
   'GoodJob',
   'Minitest',
   'shadcn-vue',
