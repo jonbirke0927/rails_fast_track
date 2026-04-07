@@ -1,22 +1,25 @@
 <template>
   <Head title="My Profile" />
 
-  <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 lg:px-8">
+  <div class="space-y-8 pb-10">
+    <FlashMessages />
+
     <section class="space-y-2">
       <h1 class="text-3xl font-semibold tracking-tight">My Profile</h1>
       <p class="text-muted-foreground">
-        Basic account metadata and subscription status.
+        Review your account details and manage your Stripe subscription.
       </p>
     </section>
 
-    <Card class="border-border/80">
-      <CardHeader>
-        <CardTitle>Account details</CardTitle>
-        <CardDescription>
+    <section class="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div class="space-y-1">
+        <h2 class="text-base font-semibold">Account Details</h2>
+        <p class="text-muted-foreground text-sm">
           A minimal snapshot of the current signed-in user.
-        </CardDescription>
-      </CardHeader>
-      <CardContent class="space-y-4">
+        </p>
+      </div>
+
+      <div class="space-y-4">
         <div
           v-for="item in metadata"
           :key="item.label"
@@ -25,49 +28,43 @@
           <span class="text-sm font-medium">{{ item.label }}</span>
           <span class="text-muted-foreground text-sm sm:text-right">{{ item.value }}</span>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
-    <Card class="border-border/80">
-      <CardHeader>
-        <CardTitle>Stripe</CardTitle>
-        <CardDescription>
+    <section class="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-1">
+          <h2 class="text-base font-semibold">Stripe</h2>
+          <p class="text-muted-foreground text-sm">
           Manage billing or start a subscription with Stripe.
-        </CardDescription>
-      </CardHeader>
-      <CardContent class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-muted-foreground text-sm">
-          <span v-if="user.subscribed">Your account already has an active subscription.</span>
-          <span v-else>Use Stripe checkout to activate your subscription.</span>
+          </p>
+        </div>
+
+        <Button v-if="user.subscribed" type="button" variant="outline" class="shrink-0" @click="goToBilling">
+          Stripe Billing Portal
+        </Button>
+        <Button v-else type="button" class="shrink-0" @click="goToCheckout">
+          Sign up with Stripe
+        </Button>
+      </div>
+
+      <div class="rounded-lg border border-border/70 bg-muted/20 p-4">
+        <p class="text-sm font-medium">Subscription status</p>
+        <p class="text-muted-foreground mt-1 text-sm">
+          <span v-if="user.subscribed">Your account already has an active Stripe subscription.</span>
+          <span v-else>Your account is not subscribed yet. Use Stripe checkout to activate billing.</span>
         </p>
-
-        <Button v-if="user.subscribed" as-child variant="secondary">
-          <Link :href="routes.subscriptions.url">
-            Stripe Billing Portal
-          </Link>
-        </Button>
-
-        <Button v-else as-child>
-          <Link :href="routes.checkout.url">
-            Sign up with Stripe
-          </Link>
-        </Button>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import { Head, Link } from '@inertiajs/vue3'
+import { Head } from '@inertiajs/vue3'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import FlashMessages from '@/components/ui/flash/FlashMessages.vue'
+import PrivateLayout from '@/layouts/PrivateLayout.vue'
 
 const props = defineProps({
   user: {
@@ -78,6 +75,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+})
+
+defineOptions({
+  layout: PrivateLayout,
 })
 
 const metadata = computed(() => [
@@ -106,4 +107,14 @@ const metadata = computed(() => [
     value: props.user.created_at || 'Not available',
   },
 ])
+
+const goToBilling = () => {
+  const params = new URLSearchParams({ return_url: window.location.href })
+  window.location.assign(`${props.routes.subscriptions.url}?${params.toString()}`)
+}
+
+const goToCheckout = () => {
+  const params = new URLSearchParams({ return_url: window.location.href })
+  window.location.assign(`${props.routes.checkout.url}?${params.toString()}`)
+}
 </script>

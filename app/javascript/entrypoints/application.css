@@ -117,7 +117,55 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@keyframes fade-in-and-out {
+  0% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.flash {
+  @apply absolute top-0 left-0 right-0 text-center text-sm px-4 py-2 font-medium z-50;
+
+  &.notice,
+  &.success {
+    @apply bg-green-200 text-green-900;
+  }
+
+  &.error,
+  &.alert {
+    @apply bg-red-300 text-red-900;
+  }
+}
+
+.flash-animation {
+  animation: fade-in-and-out 6s forwards;
+}
+
+.flash-animation-enter-active,
+.flash-animation-leave-active {
+  animation: fade-in-and-out 6s ease;
+}
+
+.flash-animation-enter-from,
+.flash-animation-leave-to {
+  opacity: 0;
+}
+
+.flash-animation-enter-to,
+.flash-animation-leave-from {
+  opacity: 1;
 }
