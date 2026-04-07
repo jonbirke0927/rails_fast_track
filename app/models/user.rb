@@ -10,11 +10,11 @@ class User < ApplicationRecord
     as_json(only: %i[email]).merge(subscribed: is_subscribed?)
   end
 
-  private
-
   def is_subscribed?
     payment_processor&.subscribed?
   end
+
+  private
 
   def stripe_attributes(pay_customer)
     {

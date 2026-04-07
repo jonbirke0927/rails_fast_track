@@ -1,0 +1,15 @@
+# frozen_string_literal: true
+
+class SubscriptionsController < ApplicationController
+  before_action :authenticate_user!
+
+  def index
+    portal_session = current_user.payment_processor.billing_portal(return_url: my_profile_url)
+
+    if inertia_request?
+      inertia_location portal_session.url
+    else
+      redirect_to portal_session.url, allow_other_host: true, status: :see_other
+    end
+  end
+end
