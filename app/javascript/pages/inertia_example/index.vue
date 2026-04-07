@@ -100,6 +100,7 @@ const stack = [
   'Vue',
   'Postgres',
   'Pay',
+  'Stripe',
   'Devise',
   'GoodJob',
   'Minitest',

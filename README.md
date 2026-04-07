@@ -1,24 +1,69 @@
-# README
+# RailsFastTrack
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+RailsFastTrack is an opinionated Rails starter kit built around a Rails + Inertia.js + Vue workflow.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Rails 8
+- Inertia Rails + Vue 3
+- Vite
+- Tailwind CSS v4
+- shadcn-vue
+- Devise
+- PostgreSQL
+- GoodJob
+- Minitest
+- Pay + Stripe
 
-* System dependencies
+## Local Development
 
-* Configuration
+Install dependencies:
 
-* Database creation
+```sh
+bundle install
+npm install
+```
 
-* Database initialization
+Set up the database:
 
-* How to run the test suite
+```sh
+bin/rails db:prepare
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Run the app:
 
-* Deployment instructions
+```sh
+bin/dev
+```
 
-* ...
+`bin/dev` starts both Rails and the Vite dev server via [`Procfile.dev`](/Users/jonbirke/Desktop/projects/rails_fast_track/Procfile.dev).
+
+## Frontend Structure
+
+- Inertia entrypoint: [`app/javascript/entrypoints/inertia.ts`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/javascript/entrypoints/inertia.ts)
+- Shared layout: [`app/javascript/layouts/Layout.vue`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/javascript/layouts/Layout.vue)
+- Inertia pages: [`app/javascript/pages`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/javascript/pages)
+- shadcn-vue primitives: [`app/javascript/components/ui`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/javascript/components/ui)
+
+The default `@` alias points to [`app/javascript`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/javascript).
+
+## Backend Notes
+
+- Devise is the authentication layer.
+- Shared Inertia props are defined in [`app/controllers/application_controller.rb`](/Users/jonbirke/Desktop/projects/rails_fast_track/app/controllers/application_controller.rb).
+- GoodJob is available for background jobs.
+- PostgreSQL is the primary database.
+
+## Checks
+
+Run Ruby tests:
+
+```sh
+bin/rails test
+```
+
+Run TypeScript checks:
+
+```sh
+npm run check
+```
