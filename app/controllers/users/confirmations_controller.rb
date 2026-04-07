@@ -2,6 +2,7 @@
 
 class Users::ConfirmationsController < Devise::ConfirmationsController
   include Users::InertiaAuthProps
+
   # GET /resource/confirmation/new
   def new
     render inertia: "auth/confirmations/new", props: confirmation_request_props

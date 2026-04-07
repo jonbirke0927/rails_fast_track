@@ -2,6 +2,8 @@
 
 RailsFastTrack is an opinionated Rails starter kit built around a Rails + Inertia.js + Vue workflow.
 
+If you are using this as a starter template, plan to replace `RailsFastTrack` references with your own app name and review the default email setup, which is currently configured around Postmark in production.
+
 ## Stack
 
 - Rails 8
@@ -90,6 +92,8 @@ The default `@` alias points to [`app/javascript`](app/javascript).
 - Shared Inertia props are defined in [`app/controllers/application_controller.rb`](app/controllers/application_controller.rb).
 - GoodJob is available for background jobs.
 - PostgreSQL is the primary database.
+- Production mail delivery is currently configured for Postmark in [`config/environments/production.rb`](config/environments/production.rb). Update that if you use a different provider.
+- Search the codebase for `RailsFastTrack` and replace those references with your own product/app name before shipping.
 
 ## Checks
 

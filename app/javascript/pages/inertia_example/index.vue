@@ -106,5 +106,6 @@ const stack = [
   'Minitest',
   'shadcn-vue',
   'Vite',
+  'Postmark',
 ]
 </script>

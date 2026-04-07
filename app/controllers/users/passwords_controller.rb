@@ -2,6 +2,7 @@
 
 class Users::PasswordsController < Devise::PasswordsController
   include Users::InertiaAuthProps
+
   # GET /resource/password/new
   def new
     render inertia: "auth/passwords/new", props: password_request_props
