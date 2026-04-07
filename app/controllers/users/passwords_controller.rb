@@ -55,11 +55,11 @@ class Users::PasswordsController < Devise::PasswordsController
     return super unless resource.respond_to?(:errors) && resource.errors.present?
 
     if action_name == "create"
-      redirect_to new_user_password_url, inertia: { errors: inertia_errors(resource) }
+      redirect_to new_user_password_url, inertia: {errors: inertia_errors(resource)}
     else
       props = password_reset_props.merge(errors: inertia_errors(resource))
       props[:reset_password_token] ||= reset_password_token_param
-      redirect_to edit_user_password_url(reset_password_token: props[:reset_password_token]), inertia: { errors: inertia_errors(resource) }
+      redirect_to edit_user_password_url(reset_password_token: props[:reset_password_token]), inertia: {errors: inertia_errors(resource)}
     end
   end
 end

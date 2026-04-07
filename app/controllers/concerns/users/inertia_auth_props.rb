@@ -14,7 +14,7 @@ module Users
     end
 
     def inertia_route(method, url)
-      { method: method.to_s, url: url }
+      {method: method.to_s, url: url}
     end
 
     def inertia_errors(resource)
@@ -35,7 +35,7 @@ module Users
     end
 
     def devise_route(name, prefix: nil)
-      helper_name = [ prefix, resource_name, name, "path" ].compact.join("_")
+      helper_name = [prefix, resource_name, name, "path"].compact.join("_")
       helpers.public_send(helper_name)
     end
 

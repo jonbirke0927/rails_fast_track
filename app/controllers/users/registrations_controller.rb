@@ -4,7 +4,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   include Users::InertiaAuthProps
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
-  before_action :validate_cloudflare_turnstile_token, only: [ :create ]
+  before_action :validate_cloudflare_turnstile_token, only: [:create]
 
   # GET /resource/sign_up
   def new
@@ -56,7 +56,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # DELETE /resource
   # def destroy
-    # super
+  # super
   # end
 
   # GET /resource/cancel
@@ -125,9 +125,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
     return super if resource.errors.empty?
 
     if %w[update destroy].include?(action_name)
-      redirect_to edit_user_registration_url, inertia: { errors: inertia_errors(resource) }
+      redirect_to edit_user_registration_url, inertia: {errors: inertia_errors(resource)}
     else
-      redirect_to new_user_registration_url, inertia: { errors: inertia_errors(resource) }
+      redirect_to new_user_registration_url, inertia: {errors: inertia_errors(resource)}
     end
   end
 

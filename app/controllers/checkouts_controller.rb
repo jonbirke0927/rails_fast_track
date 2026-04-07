@@ -5,19 +5,19 @@ class CheckoutsController < ApplicationController
 
   def index
     if current_user.payment_processor&.subscribed?
-      redirect_to my_profile_path, flash: { alert: "Your Stripe subscription is already active." }
+      redirect_to my_profile_path, flash: {alert: "Your Stripe subscription is already active."}
       return
     end
 
     unless stripe_checkout_price_id.present?
-      redirect_to my_profile_path, flash: { alert: "Stripe checkout is not configured yet." }
+      redirect_to my_profile_path, flash: {alert: "Stripe checkout is not configured yet."}
       return
     end
 
     checkout_session = current_user.payment_processor.checkout(
       mode: "subscription",
       line_items: [
-        { price: stripe_checkout_price_id, quantity: 1 }
+        {price: stripe_checkout_price_id, quantity: 1}
       ],
       allow_promotion_codes: false,
       success_url: checkout_return_url,
@@ -35,9 +35,9 @@ class CheckoutsController < ApplicationController
     current_user.payment_processor.sync_subscriptions
 
     if current_user.payment_processor&.subscribed?
-      redirect_to my_profile_path, flash: { success: "Successfully subscribed with Stripe." }
+      redirect_to my_profile_path, flash: {success: "Successfully subscribed with Stripe."}
     else
-      redirect_to my_profile_path, flash: { alert: "Stripe checkout has not finished processing yet. Please try again in a moment." }
+      redirect_to my_profile_path, flash: {alert: "Stripe checkout has not finished processing yet. Please try again in a moment."}
     end
   end
 
