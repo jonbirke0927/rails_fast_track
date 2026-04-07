@@ -103,6 +103,20 @@ Run Ruby tests:
 bin/rails test
 ```
 
+Run system tests:
+
+```sh
+bin/rails test:system
+```
+
+Run the full Rails test suite, including system tests:
+
+```sh
+bin/rails test:all
+```
+
+`bin/rails test` does not run files in [`test/system`](test/system). CI and [`bin/ci`](bin/ci) are configured to run both request/integration tests and system tests.
+
 Run TypeScript checks:
 
 ```sh

@@ -68,11 +68,8 @@
             <Field :data-invalid="Boolean(form.errors.turnstile_token)">
               <FieldContent>
                 <div
+                  ref="turnstileContainer"
                   class="cf-turnstile"
-                  :data-sitekey="turnstileSiteKey"
-                  data-theme="light"
-                  data-size="normal"
-                  data-callback="onTurnstileSuccess"
                 />
               </FieldContent>
               <FieldError :errors="[form.errors.turnstile_token]" />
@@ -109,7 +106,7 @@
 
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import Button from '../../../components/ui/button/Button.vue'
 import Card from '../../../components/ui/card/Card.vue'
 import CardContent from '../../../components/ui/card/CardContent.vue'
@@ -143,6 +140,8 @@ const props = defineProps({
 const turnstileSiteKey = computed(() => props.turnstile_site_key)
 const turnstileScriptId = 'cf-turnstile-script'
 const turnstileReady = ref(false)
+const turnstileContainer = ref(null)
+const turnstileWidgetId = ref(null)
 const turnstileRequired = computed(() => turnstileSiteKey.value && turnstileSiteKey.value.length > 0)
 const canSubmit = computed(() => (
   !form.processing && (!turnstileRequired.value || (turnstileReady.value && form.turnstile_token))
@@ -167,7 +166,46 @@ const submit = () => {
   })
 }
 
+const renderTurnstile = async () => {
+  if (!turnstileRequired.value) {
+    turnstileReady.value = true
+    return
+  }
+
+  await nextTick()
+
+  if (!window.turnstile || !turnstileContainer.value) {
+    turnstileReady.value = false
+    return
+  }
+
+  form.turnstile_token = ''
+  turnstileContainer.value.innerHTML = ''
+
+  turnstileWidgetId.value = window.turnstile.render(turnstileContainer.value, {
+    sitekey: turnstileSiteKey.value,
+    theme: 'light',
+    size: 'normal',
+    callback: (token) => {
+      form.turnstile_token = token
+    },
+    'expired-callback': () => {
+      form.turnstile_token = ''
+    },
+    'error-callback': () => {
+      form.turnstile_token = ''
+    },
+  })
+
+  turnstileReady.value = true
+}
+
 onMounted(() => {
+  if (!turnstileRequired.value) {
+    turnstileReady.value = true
+    return
+  }
+
   if (!document.getElementById(turnstileScriptId)) {
     const script = document.createElement('script')
     script.id = turnstileScriptId
@@ -175,22 +213,20 @@ onMounted(() => {
     script.async = true
     script.defer = true
     script.onload = () => {
-      turnstileReady.value = true
+      renderTurnstile()
     }
     script.onerror = () => {
       turnstileReady.value = false
     }
     document.head.appendChild(script)
   } else if (window.turnstile) {
-    turnstileReady.value = true
-  }
-
-  window.onTurnstileSuccess = (token) => {
-    form.turnstile_token = token
+    renderTurnstile()
   }
 })
 
 onBeforeUnmount(() => {
-  delete window.onTurnstileSuccess
+  if (window.turnstile && turnstileWidgetId.value !== null) {
+    window.turnstile.remove(turnstileWidgetId.value)
+  }
 })
 </script>

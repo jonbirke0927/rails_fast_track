@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, type PropType } from "vue"
 import { Link as InertiaLink, usePage } from "@inertiajs/vue3"
 import { Home, Settings } from "lucide-vue-next"
 
@@ -19,16 +19,16 @@ import {
 
 const props = defineProps({
   side: {
-    type: String,
-    default: "left",
+    type: String as PropType<"left" | "right">,
+    default: "left" as const,
   },
   variant: {
-    type: String,
-    default: "inset",
+    type: String as PropType<"sidebar" | "floating" | "inset">,
+    default: "inset" as const,
   },
   collapsible: {
-    type: String,
-    default: "offcanvas",
+    type: String as PropType<"offcanvas" | "icon" | "none">,
+    default: "offcanvas" as const,
   },
   class: {
     type: null,

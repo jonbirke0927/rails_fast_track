@@ -1,0 +1,15 @@
+confirmed_user:
+  email: confirmed-fixture@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  confirmed_at: <%= Time.current %>
+  confirmation_sent_at: <%= 5.minutes.ago %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+
+unconfirmed_user:
+  email: unconfirmed-fixture@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  confirmed_at: <%= nil %>
+  confirmation_sent_at: <%= 5.minutes.ago %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

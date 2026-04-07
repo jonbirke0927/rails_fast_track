@@ -8,7 +8,7 @@
       <Card class="w-full">
         <CardHeader>
           <CardTitle>Sign in to your account</CardTitle>
-          <CardDescription>Access your dashboard using your account credentials.</CardDescription>
+          <CardDescription>Access your profile using your account credentials.</CardDescription>
         </CardHeader>
 
         <CardContent>
