@@ -61,7 +61,7 @@ gem "vite_rails", "~> 3.10"
 
 gem "devise", "~> 5.0"
 
-gem "good_job", "~> 4.14"
+gem "good_job", "~> 4.15"
 
 gem "pay", "~> 11.5"
 
