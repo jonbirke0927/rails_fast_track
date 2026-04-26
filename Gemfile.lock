@@ -83,7 +83,7 @@ GEM
     bcrypt_pbkdf (1.1.2)
     bcrypt_pbkdf (1.1.2-arm64-darwin)
     bcrypt_pbkdf (1.1.2-x86_64-darwin)
-    bigdecimal (4.1.0)
+    bigdecimal (4.1.2)
     bindex (0.8.1)
     bootsnap (1.23.0)
       msgpack (~> 1.2)
@@ -359,7 +359,7 @@ GEM
       lint_roller (~> 1.1)
       rubocop-performance (~> 1.26.0)
     stringio (3.2.0)
-    stripe (19.0.0)
+    stripe (19.1.0)
       bigdecimal
       logger
     thor (1.5.0)
@@ -432,7 +432,7 @@ DEPENDENCIES
   rails (~> 8.1.2)
   selenium-webdriver
   standard
-  stripe (~> 19.0)
+  stripe (~> 19.1)
   thruster
   tzinfo-data
   vite_rails (~> 3.10)

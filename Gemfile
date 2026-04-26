@@ -65,4 +65,4 @@ gem "good_job", "~> 4.14"
 
 gem "pay", "~> 11.5"
 
-gem "stripe", "~> 19.0"
+gem "stripe", "~> 19.1"
